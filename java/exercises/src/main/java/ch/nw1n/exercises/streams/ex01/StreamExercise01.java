@@ -1,0 +1,45 @@
+package ch.nw1n.exercises.streams.ex01;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * Exercise 01: Java Streams Basics.
+ *
+ * <p>Implement each method using the Java Stream API.
+ * Run {@code ./gradlew :java:exercises:test} to verify your solution.
+ */
+public class StreamExercise01 {
+
+    /**
+     * Returns the names of all products that are currently in stock,
+     * sorted alphabetically.
+     */
+    public List<String> findInStockNames(List<Product> products) {
+        throw new UnsupportedOperationException("TODO");
+    }
+
+    /**
+     * Returns the most expensive product in the given category,
+     * or {@link Optional#empty()} if no product matches.
+     */
+    public Optional<Product> findMostExpensiveInCategory(List<Product> products, String category) {
+        throw new UnsupportedOperationException("TODO");
+    }
+
+    /**
+     * Calculates the total price of all products that are currently in stock.
+     */
+    public double calculateTotalPriceOfInStock(List<Product> products) {
+        throw new UnsupportedOperationException("TODO");
+    }
+
+    /**
+     * Groups product names by their category.
+     * Example: {"Electronics": ["Laptop", "Mouse"], "Books": ["Clean Code"]}
+     */
+    public Map<String, List<String>> groupNamesByCategory(List<Product> products) {
+        throw new UnsupportedOperationException("TODO");
+    }
+}
