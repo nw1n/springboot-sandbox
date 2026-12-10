@@ -12,4 +12,5 @@ pluginManagement {
 rootProject.name = 'springboot-sandbox'
 
 include 'java:default'
+include 'java:exercises'
 include 'springboot:hello'
