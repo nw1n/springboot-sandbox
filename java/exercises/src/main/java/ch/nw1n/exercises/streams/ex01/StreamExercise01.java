@@ -22,7 +22,8 @@ public class StreamExercise01 {
         return products.stream()
                 .filter(Product::inStock)
                 .sorted(Comparator.comparing(
-                        Product::name
+                        Product::name,
+                        String.CASE_INSENSITIVE_ORDER
                 ))
                 .map(Product::name)
                 .collect(Collectors.toList());
@@ -33,7 +34,16 @@ public class StreamExercise01 {
      * or {@link Optional#empty()} if no product matches.
      */
     public Optional<Product> findMostExpensiveInCategory(List<Product> products, String category) {
-        throw new UnsupportedOperationException("TODO");
+        var sortedProducts = products.stream()
+                .filter(product -> category.equals(product.category()))
+                .sorted(Comparator.comparing(
+                        Product::price
+                ))
+                .collect(Collectors.toList());
+        if (sortedProducts.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(sortedProducts.getLast());
     }
 
     /**
