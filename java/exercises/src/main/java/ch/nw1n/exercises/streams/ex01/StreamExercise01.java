@@ -58,15 +58,26 @@ public class StreamExercise01 {
      * Example: {"Electronics": ["Laptop", "Mouse"], "Books": ["Clean Code"]}
      */
     public Map<String, List<String>> groupNamesByCategory(List<Product> products) {
-        var result = new HashMap<String, List<String>>();
-        products.stream()
-                .map(Product::category)
-                .distinct()
-                .forEach(item -> result.put(item, new ArrayList<>()));
-        products.stream()
-                .forEach(
-                        item -> result.get(item.category()).add(item.name())
-                );
-        return result;
+        return products.stream()
+                .collect(Collectors.groupingBy(
+                        Product::category,
+                        Collectors.mapping(
+                                Product::name,
+                                Collectors.toList()
+                        )
+                ));
     }
+
+//    public Map<String, List<String>> groupNamesByCategory(List<Product> products) {
+//        var result = new HashMap<String, List<String>>();
+//        products.stream()
+//                .map(Product::category)
+//                .distinct()
+//                .forEach(item -> result.put(item, new ArrayList<>()));
+//        products.stream()
+//                .forEach(
+//                        item -> result.get(item.category()).add(item.name())
+//                );
+//        return result;
+//    }
 }
