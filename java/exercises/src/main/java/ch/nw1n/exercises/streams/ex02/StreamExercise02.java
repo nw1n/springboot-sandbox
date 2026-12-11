@@ -48,7 +48,7 @@ public class StreamExercise02 {
      * is strictly greater than {@code threshold}.
      */
     public boolean hasUnpaidOrderOver(List<Order> orders, double threshold) {
-        throw new UnsupportedOperationException("TODO");
+        var orderPrices = orders.stream().mapToDouble(e -> e.totalAmount()).collect(Collectors.summingDouble());
     }
 
     /**
