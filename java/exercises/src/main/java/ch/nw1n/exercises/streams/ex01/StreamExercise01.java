@@ -1,8 +1,10 @@
 package ch.nw1n.exercises.streams.ex01;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Exercise 01: Java Streams Basics.
@@ -17,7 +19,13 @@ public class StreamExercise01 {
      * sorted alphabetically.
      */
     public List<String> findInStockNames(List<Product> products) {
-        throw new UnsupportedOperationException("TODO");
+        return products.stream()
+                .filter(Product::inStock)
+                .sorted(Comparator.comparing(
+                        Product::name
+                ))
+                .map(Product::name)
+                .collect(Collectors.toList());
     }
 
     /**
