@@ -24,7 +24,9 @@ public class StreamExercise02 {
                         }
                 )
         );
-        return productNames.stream().sorted().toList();
+        return productNames.stream()
+                .sorted(String.CASE_INSENSITIVE_ORDER)
+                .toList();
     }
 
     /**
