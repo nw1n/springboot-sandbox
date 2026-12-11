@@ -1,7 +1,8 @@
 package ch.nw1n.exercises.streams.ex02;
 
-import java.util.List;
-import java.util.Map;
+import ch.nw1n.exercises.streams.ex01.Product;
+
+import java.util.*;
 
 /**
  * Exercise 02: Intermediate Java Streams (flatMap, matching, partitioning, joining, top-N).
@@ -15,7 +16,15 @@ public class StreamExercise02 {
      * Returns all distinct product names across all orders, sorted alphabetically.
      */
     public List<String> findDistinctProductNames(List<Order> orders) {
-        throw new UnsupportedOperationException("TODO");
+        var productNames = new HashSet<String>();
+        orders.stream().forEach(
+                item -> item.items().stream().forEach(
+                        prod -> {
+                            productNames.add(prod.productName());
+                        }
+                )
+        );
+        return productNames.stream().sorted().toList();
     }
 
     /**
