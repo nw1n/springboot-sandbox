@@ -3,6 +3,8 @@ package ch.nw1n.exercises.streams.ex02;
 import ch.nw1n.exercises.streams.ex01.Product;
 
 import java.util.*;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 /**
  * Exercise 02: Intermediate Java Streams (flatMap, matching, partitioning, joining, top-N).
@@ -16,16 +18,28 @@ public class StreamExercise02 {
      * Returns all distinct product names across all orders, sorted alphabetically.
      */
     public List<String> findDistinctProductNames(List<Order> orders) {
-        var productNames = new HashSet<String>();
-        orders.stream().forEach(
-                item -> item.items().stream().forEach(
-                        prod -> {
-                            productNames.add(prod.productName());
-                        }
-                )
-        );
-        return productNames.stream()
-                .sorted(String.CASE_INSENSITIVE_ORDER)
+        // experiment with streams flatmaü
+        var myStreams = orders.stream();
+        var myArrayStreams = new ArrayList();
+        myStreams.forEach(e -> {
+                myArrayStreams.add(e.items().stream());
+        });
+        var flatMappedStream = myArrayStreams.stream().flatMap(es -> es);
+        var flatMappedItems = flatMappedStream.collect(Collectors.toList());
+        var x = 1;
+
+        // experiment with .map only
+        var res = orders.stream()
+                .map(order -> order.items().stream())
+                .toList();
+        var resCollapsed = res.stream().flatMap(e -> e).collect(Collectors.toList());
+
+        // solve task
+        return orders.stream()
+                .flatMap(order -> order.items().stream())
+                .map(OrderItem::productName)
+                .distinct()
+                .sorted()
                 .toList();
     }
 
