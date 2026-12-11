@@ -1,9 +1,6 @@
 package ch.nw1n.exercises.streams.ex01;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -50,7 +47,10 @@ public class StreamExercise01 {
      * Calculates the total price of all products that are currently in stock.
      */
     public double calculateTotalPriceOfInStock(List<Product> products) {
-        throw new UnsupportedOperationException("TODO");
+        return products.stream()
+                .filter(Product::inStock)
+                .mapToDouble(Product::price)
+                .sum();
     }
 
     /**
@@ -58,6 +58,15 @@ public class StreamExercise01 {
      * Example: {"Electronics": ["Laptop", "Mouse"], "Books": ["Clean Code"]}
      */
     public Map<String, List<String>> groupNamesByCategory(List<Product> products) {
-        throw new UnsupportedOperationException("TODO");
+        var result = new HashMap<String, List<String>>();
+        products.stream()
+                .map(Product::category)
+                .distinct()
+                .forEach(item -> result.put(item, new ArrayList<>()));
+        products.stream()
+                .forEach(
+                        item -> result.get(item.category()).add(item.name())
+                );
+        return result;
     }
 }
