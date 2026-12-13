@@ -1,6 +1,7 @@
 package ch.nw1n.exercises.streams.ex03;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Exercise 03: Optional streams and flatMap.
@@ -72,17 +73,11 @@ public class StreamExercise03 {
      * People without an address are excluded.
      */
     public Map<String, List<String>> groupNamesByCity(List<Person> people) {
-        var cities = new HashMap<String, List<String>>();
-        people.stream()
+        return people.stream()
                 .filter(e -> e.address().isPresent())
-                .forEach(
-                        e -> {
-                            var cityName = e.address().get().city();
-                            if (!cities.containsKey(cityName)) {
-                                cities.put(cityName, new ArrayList<String>());
-                            }
-                            cities.get(cityName).add(e.name());
-                        });
-        return cities;
+                .collect(Collectors.groupingBy(
+                        person -> person.address().get().city(),
+                        Collectors.mapping(Person::name, Collectors.toList())
+                ));
     }
 }
