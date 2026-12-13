@@ -37,29 +37,36 @@ public class StreamExercise03 {
                 .flatMap(Optional::stream)
                 .map(Address::city)
                 .distinct()
-                .sorted(
-                        String.CASE_INSENSITIVE_ORDER
-                )
+                .sorted(String.CASE_INSENSITIVE_ORDER)
                 .toList();
     }
 
     /**
-     * Returns all present zip codes (nested Optional: Person → Address → zipCode),
+     * Returns all present zip codes ,
      * sorted alphabetically.
      */
     public List<String> collectZipCodes(List<Person> people) {
-        // TODO
-        return List.of();
+        return people.stream()
+                .map(Person::address)
+                .flatMap(Optional::stream)
+                .map(Address::zipCode)
+                .flatMap(Optional::stream)
+                .sorted(String.CASE_INSENSITIVE_ORDER)
+                .toList();
     }
 
     /**
      * Finds the email of the first person with the given name (case-sensitive).
      * Returns empty if no such person exists or they have no email.
-     * {@code Optional<Optional<String>>}.
      */
     public Optional<String> findEmailByName(List<Person> people, String name) {
-        // TODO
-        return Optional.empty();
+        var peopleFiltered = people.stream()
+                .filter(e -> e.name().equals(name))
+                .map(Person::email)
+                .flatMap(Optional::stream)
+                .limit(1)
+                .toList();
+        return peopleFiltered.isEmpty() ? Optional.empty() : Optional.of(peopleFiltered.getFirst());
     }
 
     /**
