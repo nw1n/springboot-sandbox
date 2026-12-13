@@ -125,6 +125,7 @@ public class StreamExercise02 {
                 .forEach(
                         e -> {
                             var newAmount = totalSpendByCustomer.get(e.customer()) + e.totalAmount();
+                            totalSpendByCustomer.put(e.customer(), newAmount);
                         }
                 );
         var amountsUnsorted = new ArrayList<CustomerAmount>();
