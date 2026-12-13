@@ -111,6 +111,36 @@ public class StreamExercise02 {
      * ordered from highest spend to lowest spend.
      */
     public List<String> findTopCustomersByPaidSpend(List<Order> orders, int limit) {
-        throw new UnsupportedOperationException("TODO");
+        var customers = orders.stream()
+                .map(Order::customer)
+                .collect(Collectors.toSet());
+        var totalSpendByCustomer = new HashMap<String, Double>();
+        customers.stream().forEach(
+                e -> {
+                    totalSpendByCustomer.put(e, 0.0);
+                }
+        );
+        var paid = orders.stream().filter(Order::paid).toList();
+        paid.stream()
+                .forEach(
+                        e -> {
+                            var newAmount = totalSpendByCustomer.get(e.customer()) + e.totalAmount();
+                        }
+                );
+        var amountsUnsorted = new ArrayList<CustomerAmount>();
+        totalSpendByCustomer.entrySet().stream().forEach(
+                e -> {
+                    amountsUnsorted.add(new CustomerAmount(e.getKey(), e.getValue()));
+                }
+        );
+        return amountsUnsorted.stream()
+                .sorted(Comparator.comparing(CustomerAmount::amount, Comparator.reverseOrder()))
+                .map(CustomerAmount::customer)
+                .limit(limit)
+                .toList();
+    }
+
+    private record CustomerAmount(String customer, Double amount) {
+
     }
 }
