@@ -96,7 +96,14 @@ public class StreamExercise02 {
      * distinct customer names, sorted alphabetically.
      */
     public String formatCustomerNames(List<Order> orders) {
-        throw new UnsupportedOperationException("TODO");
+        return orders.stream()
+                .map(Order::customer)
+                .distinct()
+                .sorted(Comparator.comparing(
+                        e -> e,
+                        String.CASE_INSENSITIVE_ORDER
+                ))
+                .collect(Collectors.joining(", "));
     }
 
     /**
