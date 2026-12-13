@@ -2,6 +2,7 @@ package ch.nw1n.exercises.streams.ex02;
 
 import ch.nw1n.exercises.streams.ex01.Product;
 
+import java.sql.Array;
 import java.util.*;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
@@ -64,7 +65,21 @@ public class StreamExercise02 {
      * Partitions order IDs into two groups: {@code true} for paid orders and {@code false} for unpaid orders.
      */
     public Map<Boolean, List<String>> partitionOrderIdsByPaid(List<Order> orders) {
-        throw new UnsupportedOperationException("TODO");
+        var result = new HashMap<Boolean, List<String>>();
+        var paid = new ArrayList<String>();
+        var unpaid = new ArrayList<String>();
+        orders.stream().forEach(
+                e -> {
+                    if (e.paid()) {
+                        paid.add(e.id());
+                    } else {
+                        unpaid.add(e.id());
+                    }
+                }
+        );
+        result.put(false, unpaid);
+        result.put(true, paid);
+        return result;
     }
 
     /**
