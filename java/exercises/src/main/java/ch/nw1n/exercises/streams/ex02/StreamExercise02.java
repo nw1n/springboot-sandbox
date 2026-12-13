@@ -138,6 +138,7 @@ public class StreamExercise02 {
         );
         return amountsUnsorted.stream()
                 .sorted(Comparator.comparing(CustomerAmount::amount, Comparator.reverseOrder()))
+                .filter(e -> e.amount > 0)
                 .map(CustomerAmount::customer)
                 .limit(limit)
                 .toList();
