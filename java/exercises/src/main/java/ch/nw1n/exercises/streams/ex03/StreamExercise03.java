@@ -60,13 +60,11 @@ public class StreamExercise03 {
      * Returns empty if no such person exists or they have no email.
      */
     public Optional<String> findEmailByName(List<Person> people, String name) {
-        var peopleFiltered = people.stream()
+        return people.stream()
                 .filter(e -> e.name().equals(name))
                 .map(Person::email)
                 .flatMap(Optional::stream)
-                .limit(1)
-                .toList();
-        return peopleFiltered.isEmpty() ? Optional.empty() : Optional.of(peopleFiltered.getFirst());
+                .findFirst();
     }
 
     /**
