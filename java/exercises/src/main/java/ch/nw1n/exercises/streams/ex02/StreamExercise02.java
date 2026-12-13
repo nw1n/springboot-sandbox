@@ -109,6 +109,8 @@ public class StreamExercise02 {
     /**
      * Returns the top {@code limit} customers by total spend across their <b>paid</b> orders,
      * ordered from highest spend to lowest spend.
+     *
+     * <p>Customers with no paid orders (zero paid spend) must be excluded.
      */
     public List<String> findTopCustomersByPaidSpend(List<Order> orders, int limit) {
         var customers = orders.stream()

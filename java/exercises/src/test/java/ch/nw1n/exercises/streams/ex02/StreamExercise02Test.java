@@ -63,7 +63,7 @@ class StreamExercise02Test {
 
     @Test
     void findTopCustomersByPaidSpendOrdersByHighestPaidTotal() {
-        // Paid totals: Alice = 1350.0, Charlie = 500.0, Bob = 300.0 (Diana has only unpaid)
+        // Paid totals: Alice = 1350.0, Charlie = 500.0, Bob = 300.0 (Diana has only unpaid → excluded)
         assertEquals(List.of("Alice", "Charlie"), exercise.findTopCustomersByPaidSpend(sampleOrders, 2));
         assertEquals(List.of("Alice", "Charlie", "Bob"), exercise.findTopCustomersByPaidSpend(sampleOrders, 5));
     }
