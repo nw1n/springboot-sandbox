@@ -48,12 +48,16 @@ public class StreamExercise02 {
      * is strictly greater than {@code threshold}.
      */
     public boolean hasUnpaidOrderOver(List<Order> orders, double threshold) {
+        return orders.stream()
+                .anyMatch(e ->  !e.paid() && e.totalAmount() > threshold);
+        /*
         var paidTotalsOverT = orders.stream()
                 .filter(e -> !e.paid())
                 .filter(e -> e.totalAmount() > threshold)
                 .map(Order::totalAmount)
                 .toList();
         return !paidTotalsOverT.isEmpty();
+        */
     }
 
     /**
