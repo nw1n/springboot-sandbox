@@ -32,8 +32,15 @@ public class StreamExercise03 {
      * Returns distinct city names of people who have an address, sorted alphabetically.
      */
     public List<String> collectCities(List<Person> people) {
-        // TODO
-        return List.of();
+        return people.stream()
+                .map(Person::address)
+                .flatMap(Optional::stream)
+                .map(Address::city)
+                .distinct()
+                .sorted(
+                        String.CASE_INSENSITIVE_ORDER
+                )
+                .toList();
     }
 
     /**
