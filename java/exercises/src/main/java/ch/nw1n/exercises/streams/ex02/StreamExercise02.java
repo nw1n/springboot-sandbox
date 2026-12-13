@@ -113,38 +113,16 @@ public class StreamExercise02 {
      * <p>Customers with no paid orders (zero paid spend) must be excluded.
      */
     public List<String> findTopCustomersByPaidSpend(List<Order> orders, int limit) {
-        var customers = orders.stream()
-                .map(Order::customer)
-                .collect(Collectors.toSet());
-        var totalSpendByCustomer = new HashMap<String, Double>();
-        customers.stream().forEach(
-                e -> {
-                    totalSpendByCustomer.put(e, 0.0);
-                }
-        );
-        var paid = orders.stream().filter(Order::paid).toList();
-        paid.stream()
-                .forEach(
-                        e -> {
-                            var newAmount = totalSpendByCustomer.get(e.customer()) + e.totalAmount();
-                            totalSpendByCustomer.put(e.customer(), newAmount);
-                        }
-                );
-        var amountsUnsorted = new ArrayList<CustomerAmount>();
-        totalSpendByCustomer.entrySet().stream().forEach(
-                e -> {
-                    amountsUnsorted.add(new CustomerAmount(e.getKey(), e.getValue()));
-                }
-        );
-        return amountsUnsorted.stream()
-                .sorted(Comparator.comparing(CustomerAmount::amount, Comparator.reverseOrder()))
-                .filter(e -> e.amount > 0)
-                .map(CustomerAmount::customer)
+        var totalsByCustomer = orders.stream()
+                .filter(Order::paid)
+                .collect(Collectors.groupingBy(
+                        Order::customer,
+                        Collectors.summingDouble(Order::totalAmount)
+                ));
+        return totalsByCustomer.entrySet().stream()
+                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
                 .limit(limit)
+                .map(Map.Entry::getKey)
                 .toList();
-    }
-
-    private record CustomerAmount(String customer, Double amount) {
-
     }
 }
