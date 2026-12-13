@@ -72,7 +72,17 @@ public class StreamExercise03 {
      * People without an address are excluded.
      */
     public Map<String, List<String>> groupNamesByCity(List<Person> people) {
-        // TODO
-        return Map.of();
+        var cities = new HashMap<String, List<String>>();
+        people.stream()
+                .filter(e -> e.address().isPresent())
+                .forEach(
+                        e -> {
+                            var cityName = e.address().get().city();
+                            if (!cities.containsKey(cityName)) {
+                                cities.put(cityName, new ArrayList<String>());
+                            }
+                            cities.get(cityName).add(e.name());
+                        });
+        return cities;
     }
 }
