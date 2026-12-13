@@ -1,8 +1,6 @@
 package ch.nw1n.exercises.streams.ex03;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Exercise 03: Optional streams and flatMap.
@@ -23,8 +21,11 @@ public class StreamExercise03 {
      * Returns all present email addresses, sorted alphabetically.
      */
     public List<String> collectEmails(List<Person> people) {
-        // TODO
-        return List.of();
+        return people.stream()
+                .map(Person::email)
+                .flatMap(Optional::stream)
+                .sorted()
+                .toList();
     }
 
     /**
