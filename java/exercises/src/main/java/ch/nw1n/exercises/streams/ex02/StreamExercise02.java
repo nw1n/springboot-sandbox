@@ -65,6 +65,14 @@ public class StreamExercise02 {
      * Partitions order IDs into two groups: {@code true} for paid orders and {@code false} for unpaid orders.
      */
     public Map<Boolean, List<String>> partitionOrderIdsByPaid(List<Order> orders) {
+        return orders.stream().collect(
+                Collectors.partitioningBy(
+                        Order::paid,
+                        Collectors.mapping(Order::id, Collectors.toList())
+                )
+        );
+
+        /*
         var result = new HashMap<Boolean, List<String>>();
         var paid = new ArrayList<String>();
         var unpaid = new ArrayList<String>();
@@ -80,6 +88,7 @@ public class StreamExercise02 {
         result.put(false, unpaid);
         result.put(true, paid);
         return result;
+        */
     }
 
     /**
